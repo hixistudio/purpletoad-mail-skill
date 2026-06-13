@@ -274,29 +274,4 @@ If an email bounces or lands in spam:
   initial `/sse` request.
 - Mailbox passwords are shown once. Tell the user to change them immediately.
 
-## Publishing this skill
 
-1. Put the skill in a public GitHub repository.
-2. Make sure the repo follows the Agent Skills layout (root-level `SKILL.md` or
-   `skills/<skill-name>/SKILL.md`).
-3. Optionally validate and publish with the GitHub CLI:
-
-```bash
-# Validate (requires gh v2.90.0+)
-gh skill publish --dry-run
-
-# Publish
-git add SKILL.md
-git commit -m "Add using-purpletoad-mail skill v1.0.0"
-git push origin main
-gh skill publish
-```
-
-4. Submit the repo to **skills.sh** via the site's submission flow so it can be
-   discovered and installed with:
-
-```bash
-npx skills add <your-username>/<repo>
-```
-
-Update `version` in the frontmatter before each new publish.
