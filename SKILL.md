@@ -1,5 +1,5 @@
 ---
-name: using-purpletoad-mail
+name: using-purpletoadmail
 description: >
   A guide for using PurpleToad Mail with AI agents. Use whenever the user wants
   to send, receive, search, schedule, or manage email, set up
@@ -38,8 +38,8 @@ natively.
 1. Clone and build the MCP server:
 
 ```bash
-git clone https://github.com/hixistudio/purpletoad-mcp.git
-cd purpletoad-mcp
+git clone https://github.com/hixistudio/purpletoadmail-mcp.git
+cd purpletoadmail-mcp
 npm install
 npm run build
 ```
@@ -77,7 +77,7 @@ EOF
   "mcpServers": {
     "purpletoad": {
       "command": "npx",
-      "args": ["-y", "purpletoad-mcp"],
+      "args": ["-y", "purpletoadmail-mcp"],
       "env": {
         "PURPLETOAD_API_KEY": "pt_live_your_key_here",
         "PURPLETOAD_DEFAULT_FROM": "agent@yourdomain.com"
@@ -94,7 +94,7 @@ EOF
   "mcpServers": {
     "purpletoad": {
       "command": "npx",
-      "args": ["-y", "purpletoad-mcp"],
+      "args": ["-y", "purpletoadmail-mcp"],
       "env": {
         "PURPLETOAD_API_KEY": "pt_live_your_key_here",
         "PURPLETOAD_DEFAULT_FROM": "agent@yourdomain.com"
@@ -111,7 +111,7 @@ EOF
   "mcpServers": {
     "purpletoad": {
       "command": "npx",
-      "args": ["-y", "purpletoad-mcp"],
+      "args": ["-y", "purpletoadmail-mcp"],
       "env": {
         "PURPLETOAD_API_KEY": "pt_live_your_key_here"
       }
@@ -121,7 +121,7 @@ EOF
 ```
 
 If you are running from the local repo instead of npm, replace
-`purpletoad-mcp` with the path to the built repo.
+`purpletoadmail-mcp` with the path to the built repo.
 
 ## Tool reference
 
