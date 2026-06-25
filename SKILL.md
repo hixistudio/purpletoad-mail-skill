@@ -135,7 +135,7 @@ how to use the API.
 
 ### Sending email
 
-- `send_email` — Send an email from a PurpleToad mailbox.
+- `send_email` — Send an email from a PurpleToad Mail mailbox.
 - `schedule_email` — Schedule a future email.
 - `cancel_scheduled_email` — Cancel a scheduled email before it sends.
 - `list_outbound_messages` — List sent emails with delivery status.
