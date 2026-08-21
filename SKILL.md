@@ -7,7 +7,7 @@ description: >
   troubleshoot deliverability issues, or integrate email into an app or
   workflow. Covers installation, authentication, tool selection, common
   workflows, and guardrails.
-version: 1.0.0
+version: 1.1.0
 author: hixistudio
 license: MIT
 tags: [email, mcp, purpletoad, smtp, deliverability, domain, mailbox, alias]
@@ -17,6 +17,11 @@ agents: [claude-code, cursor, kimi-code, windsurf, codex]
 ---
 
 # PurpleToad Mail Skill
+
+PurpleToad Mail supports two separate MCP integrations: a hosted remote MCP
+server for compatible remote clients, and a local npm package for clients that
+need a local stdio process. Keep their transports and authentication models
+separate.
 
 ## When to use this skill
 
@@ -33,7 +38,31 @@ create mailboxes and aliases, and send/receive email through an API and an MCP
 server. The MCP server lets any compatible AI agent call PurpleToad Mail tools
 natively.
 
-## Installation
+## Hosted remote MCP
+
+Use the hosted service first when the AI client supports remote MCP, Streamable
+HTTP, or custom OAuth connectors.
+
+```text
+https://mcp.purpletoadmail.com/mcp
+```
+
+The user authorizes the connection through PurpleToad Mail, selects the domain
+and mailbox boundary, and can revoke the grant from **Settings → Connected
+Apps**. Do not ask for a PurpleToad Mail password. Do not ask for an API key
+when the client supports the hosted authorization flow.
+
+The hosted service supports scoped reading and email workflows including
+message search, threads, replies, forwarding, sending, scheduling, delivery
+status, templates, attachment metadata, and short-lived signed download URLs.
+Sending requires the account owner to enable send automation for the connected
+app. Destructive account, domain, mailbox, credential, and permanent-message
+operations are not available through the hosted service.
+
+Use the [PurpleToad Mail MCP documentation](https://docs.purpletoadmail.com/mcp)
+for setup and client-specific guidance.
+
+## Local npm installation
 
 1. Clone and build the MCP server:
 
@@ -124,6 +153,10 @@ If you are running from the local repo instead of npm, replace
 `purpletoadmail-mcp` with the path to the built repo.
 
 ## Tool reference
+
+For hosted remote MCP, prefer the remote tool catalog and its explicit scopes.
+For local MCP, use the package tools with the user’s API-key permissions. Never
+describe the local npm process as the hosted OAuth service.
 
 Use these tools when helping the user. Always prefer tool calls over explaining
 how to use the API.
@@ -274,4 +307,9 @@ If an email bounces or lands in spam:
   initial `/sse` request.
 - Mailbox passwords are shown once. Tell the user to change them immediately.
 
+For hosted remote MCP, access revocation belongs in the dashboard rather than
+in an MCP tool. Never claim that a tool can revoke access, delete resources,
+reset credentials, close an account, refund, purge data, or permanently delete
+messages. Signed attachment URLs are short-lived and must not be logged or
+published.
 

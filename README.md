@@ -12,16 +12,16 @@ and troubleshoot deliverability.
 npx skills add hixistudio/purpletoadmail-skill
 ```
 
-## Requirements
+## Integrations
 
-- A PurpleToad Mail account: https://app.purpletoadmail.com
-- A PurpleToad Mail MCP server API key
-- The MCP server package: `purpletoadmail-mcp` (via npm) or built from source
+- Hosted remote MCP: `https://mcp.purpletoadmail.com/mcp` with PurpleToad Mail authorization.
+- Local MCP: `purpletoadmail-mcp` via npm or built from source, with a PurpleToad Mail API key.
 
 ## Learn more
 
 - PurpleToad Mail: https://purpletoadmail.com
 - Dashboard: https://app.purpletoadmail.com
+- MCP guide: https://docs.purpletoadmail.com/mcp
 - MCP server repo: https://github.com/hixistudio/purpletoadmail-mcp
 
 ## License
